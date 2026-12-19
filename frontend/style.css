@@ -105,12 +105,34 @@ select {
   font-weight: 700;
   transition: 0.18s;
 }
+.settings-icon,
+.round {
+  position: relative;
+  padding: 0;
+  line-height: 0;
+  font-size: 0;
+}
+.settings-icon svg,
+.round svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: block;
+  width: 24px;
+  height: 24px;
+}
 .settings-icon {
-  font-size: 21px;
   background: var(--accent);
   color: #fff;
 }
+.settings-icon svg {
+  transform-origin: center;
+  transition: transform 0.18s;
+}
 .settings-icon:hover {
+  transform: none;
+}
+.settings-icon:hover svg {
   transform: rotate(35deg);
 }
 .group-button { width: 48px; height: 30px; border-radius: 8px; background: #18b8c9; color: #062d32; font-size: 10px; font-weight: 900; letter-spacing: 0; white-space: nowrap; overflow: hidden; padding: 0 2px; }

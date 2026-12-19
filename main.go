@@ -15,6 +15,9 @@ var assets embed.FS
 var defaultIcon []byte
 
 func main() {
+	if !ensureWebView2() {
+		return
+	}
 	service := NewApp()
 	wailsApp := application.New(application.Options{
 		Name: "ChannelNotes", Description: "채널과 그룹으로 정리하는 데스크톱 메모장",
