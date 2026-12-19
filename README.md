@@ -81,9 +81,9 @@ Channel Notes는 화면 표시에 **Microsoft Edge WebView2 런타임**을 사�
 
 - WebView2 런타임 약관: https://developer.microsoft.com/microsoft-edge/api/eula/webview2
 - 배포 및 런타임 안내: https://learn.microsoft.com/microsoft-edge/webview2/concepts/distribution
-- 부트스트래퍼 버전·출처·해시 등 상세 고지: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
+- 부트스트래퍼 버전·출처·해시, 폰트, 아이콘, 오픈소스 의존성 상세 고지: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 
-앱의 **설정 → WebView2 런타임 → WebView2 런타임 약관 보기**에서도 약관을 확인할 수 있습니다.
+앱의 **설정 → WebView2 런타임 → WebView2 런타임 약관 보기**에서 WebView2 약관을, **설정 → 오픈소스 라이선스 → 라이선스 고지 보기**에서 폰트·아이콘·오픈소스 의존성 고지 전문을 확인할 수 있습니다.
 
 생성형 AI를 이용하여 작성된 코드
 Special Thanks to Yw

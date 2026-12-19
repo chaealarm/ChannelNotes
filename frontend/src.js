@@ -63,7 +63,7 @@ $("#import").insertAdjacentHTML("beforebegin", '<button id="manualSave">저장</
 $("#manualSave").insertAdjacentHTML("beforebegin", '<button id="openSearch">검색</button>');
 $("footer span:last-child").remove();
 $("#addNote").title = "카테고리 추가";
-$(".settings-actions").insertAdjacentHTML("afterend",'<div class="group-data"><label>그룹 백업·복원</label><select id="groupDataSelect"></select><div><button id="backupGroup">선택 그룹 백업</button><button id="restoreGroup">그룹 복원</button></div></div><section class="webview2-notice"><h3>WebView2 런타임</h3><p>화면 표시에 Microsoft Edge WebView2 런타임을 사용합니다. 런타임이 없는 PC에서는 내장된 Microsoft Edge WebView2 Evergreen 부트스트래퍼가 자동으로 설치됩니다.</p><p>WebView2 런타임은 Microsoft Software License Terms에 따라 제공됩니다.</p><div class="settings-actions"><button id="openWebView2License">WebView2 런타임 약관 보기</button></div></section>');
+$(".settings-actions").insertAdjacentHTML("afterend",'<div class="group-data"><label>그룹 백업·복원</label><select id="groupDataSelect"></select><div><button id="backupGroup">선택 그룹 백업</button><button id="restoreGroup">그룹 복원</button></div></div><section class="webview2-notice"><h3>WebView2 런타임</h3><p>화면 표시에 Microsoft Edge WebView2 런타임을 사용합니다. 런타임이 없는 PC에서는 내장된 Microsoft Edge WebView2 Evergreen 부트스트래퍼가 자동으로 설치됩니다.</p><p>WebView2 런타임은 Microsoft Software License Terms에 따라 제공됩니다.</p><div class="settings-actions"><button id="openWebView2License">WebView2 런타임 약관 보기</button></div></section><section class="license-notice"><h3>오픈소스 라이선스</h3><p>Channel Notes에 사용된 오픈소스 소프트웨어와 라이선스 고지입니다.</p><div class="settings-actions"><button id="openLicenses">라이선스 고지 보기</button></div></section>');
 $("#openSettings").insertAdjacentHTML("afterend", '<button class="group-button" id="groupButton" title="그룹 선택"></button>');
 document.body.insertAdjacentHTML("beforeend", '<div id="groupPopover" class="group-popover"></div>');
 document.body.insertAdjacentHTML("beforeend", '<div id="dragDestinations" class="drag-destinations"></div>');
@@ -912,6 +912,14 @@ $("#cropApply").onclick=()=>{const img=$("#cropImage"),canvas=document.createEle
 $("#openSettings").onclick = () => $("#modal").classList.add("show");
 $("#closeSettings").onclick = () => $("#modal").classList.remove("show");
 $("#openWebView2License").onclick = () => Browser.OpenURL("https://developer.microsoft.com/microsoft-edge/api/eula/webview2");
+document.body.insertAdjacentHTML("beforeend", '<div id="licenseModal" class="modal"><div class="dialog license-dialog"><header><h2>오픈소스 라이선스</h2><button id="closeLicense">×</button></header><section><pre id="licenseText"></pre></section></div></div>');
+$("#openLicenses").onclick = async () => {
+  const text = await api().ThirdPartyNotices();
+  $("#licenseText").textContent = text;
+  $("#licenseModal").classList.add("show");
+};
+$("#closeLicense").onclick = () => $("#licenseModal").classList.remove("show");
+$("#licenseModal").onclick = (e) => { if (e.target.id === "licenseModal") e.currentTarget.classList.remove("show"); };
 $("#modal").onclick = (e) => {
   if (e.target.id === "modal") e.currentTarget.classList.remove("show");
 };

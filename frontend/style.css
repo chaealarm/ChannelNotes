@@ -288,8 +288,11 @@ select {
 .group-data>div { display:flex; gap:8px; margin-top:8px; }
 .group-data button { flex:1; border:0; border-radius:4px; padding:8px; background:var(--raised); color:var(--text); }
 .group-data button:hover { background:var(--accent); color:#fff; }
-.webview2-notice { margin-top:18px; padding-top:16px; border-top:1px solid var(--line); }
-.webview2-notice p { margin:8px 0 0; color:var(--muted); font-size:12px; line-height:1.5; }
+.webview2-notice, .license-notice { margin-top:18px; padding-top:16px; border-top:1px solid var(--line); }
+.webview2-notice p, .license-notice p { margin:8px 0 0; color:var(--muted); font-size:12px; line-height:1.5; }
+.license-dialog { width:min(760px,calc(100% - 28px)); max-height:calc(100vh - 40px); display:flex; flex-direction:column; }
+.license-dialog section { flex:1; min-height:0; overflow-y:auto; }
+#licenseText { margin:0; white-space:pre-wrap; word-break:break-word; font-family:Consolas,"Malgun Gothic",monospace; font-size:12px; line-height:1.6; color:var(--text); }
 .channel.active:before {
   content: "";
   position: absolute;
