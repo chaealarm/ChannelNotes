@@ -1,5 +1,5 @@
 import "./style.css";
-import { Call, Events } from "/wails/runtime.js";
+import { Browser, Call, Events } from "/wails/runtime.js";
 import { mountWindowChrome } from "./windowChrome.js";
 import { installImeAnchorGuard, requestImeAnchor } from "./imeAnchor.js";
 const apiObject=new Proxy({}, {get:(_,method)=>(...args)=>Call.ByName(`main.App.${String(method)}`,...args)});
@@ -63,7 +63,7 @@ $("#import").insertAdjacentHTML("beforebegin", '<button id="manualSave">저장</
 $("#manualSave").insertAdjacentHTML("beforebegin", '<button id="openSearch">검색</button>');
 $("footer span:last-child").remove();
 $("#addNote").title = "카테고리 추가";
-$(".settings-actions").insertAdjacentHTML("afterend",'<div class="group-data"><label>그룹 백업·복원</label><select id="groupDataSelect"></select><div><button id="backupGroup">선택 그룹 백업</button><button id="restoreGroup">그룹 복원</button></div></div>');
+$(".settings-actions").insertAdjacentHTML("afterend",'<div class="group-data"><label>그룹 백업·복원</label><select id="groupDataSelect"></select><div><button id="backupGroup">선택 그룹 백업</button><button id="restoreGroup">그룹 복원</button></div></div><section class="webview2-notice"><h3>WebView2 런타임</h3><p>화면 표시에 Microsoft Edge WebView2 런타임을 사용합니다. 런타임이 없는 PC에서는 내장된 Microsoft Edge WebView2 Evergreen 부트스트래퍼가 자동으로 설치됩니다.</p><p>WebView2 런타임은 Microsoft Software License Terms에 따라 제공됩니다.</p><div class="settings-actions"><button id="openWebView2License">WebView2 런타임 약관 보기</button></div></section>');
 $("#openSettings").insertAdjacentHTML("afterend", '<button class="group-button" id="groupButton" title="그룹 선택"></button>');
 document.body.insertAdjacentHTML("beforeend", '<div id="groupPopover" class="group-popover"></div>');
 document.body.insertAdjacentHTML("beforeend", '<div id="dragDestinations" class="drag-destinations"></div>');
@@ -911,6 +911,7 @@ $(".crop-stage").onpointerdown=e=>{e.preventDefault();const stage=e.currentTarge
 $("#cropApply").onclick=()=>{const img=$("#cropImage"),canvas=document.createElement('canvas');canvas.width=canvas.height=200;const ctx=canvas.getContext('2d'),scale=Math.max(200/img.naturalWidth,200/img.naturalHeight)*cropState.zoom,w=img.naturalWidth*scale,h=img.naturalHeight*scale,f=200/($(".crop-stage").clientWidth||320);ctx.drawImage(img,(200-w)/2+cropState.x*f,(200-h)/2+cropState.y*f,w,h);closeCrop(canvas.toDataURL('image/png'))};
 $("#openSettings").onclick = () => $("#modal").classList.add("show");
 $("#closeSettings").onclick = () => $("#modal").classList.remove("show");
+$("#openWebView2License").onclick = () => Browser.OpenURL("https://developer.microsoft.com/microsoft-edge/api/eula/webview2");
 $("#modal").onclick = (e) => {
   if (e.target.id === "modal") e.currentTarget.classList.remove("show");
 };

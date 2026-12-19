@@ -288,6 +288,8 @@ select {
 .group-data>div { display:flex; gap:8px; margin-top:8px; }
 .group-data button { flex:1; border:0; border-radius:4px; padding:8px; background:var(--raised); color:var(--text); }
 .group-data button:hover { background:var(--accent); color:#fff; }
+.webview2-notice { margin-top:18px; padding-top:16px; border-top:1px solid var(--line); }
+.webview2-notice p { margin:8px 0 0; color:var(--muted); font-size:12px; line-height:1.5; }
 .channel.active:before {
   content: "";
   position: absolute;

@@ -75,5 +75,15 @@ go build -tags production -trimpath -buildvcs=false -ldflags="-w -s -H windowsgu
 
 중요한 데이터를 이동하거나 대규모로 정리하기 전에는 설정의 **전체 백업**을 권장합니다. 그룹 단위 이동에는 **선택 그룹 백업**과 **그룹 복원**을 사용할 수 있습니다. 복원된 그룹은 기존 그룹과 충돌하지 않도록 새 식별자로 추가됩니다.
 
+## 서드파티 고지
+
+Channel Notes는 화면 표시에 **Microsoft Edge WebView2 런타임**을 사용하며, 런타임이 없는 PC에서는 **Microsoft Edge WebView2 Evergreen 부트스트래퍼**를 내장해 자동 설치합니다. WebView2 런타임은 Microsoft Software License Terms가 적용됩니다.
+
+- WebView2 런타임 약관: https://developer.microsoft.com/microsoft-edge/api/eula/webview2
+- 배포 및 런타임 안내: https://learn.microsoft.com/microsoft-edge/webview2/concepts/distribution
+- 부트스트래퍼 버전·출처·해시 등 상세 고지: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
+
+앱의 **설정 → WebView2 런타임 → WebView2 런타임 약관 보기**에서도 약관을 확인할 수 있습니다.
+
 생성형 AI를 이용하여 작성된 코드
 Special Thanks to Yw
